@@ -1,0 +1,5 @@
+IMAGE                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+yuvraj180/bookstore-backend:1.0.0     11f6c612dbbf        207MB         51.1MB        
+yuvraj180/bookstore-backend:latest    11f6c612dbbf        207MB         51.1MB        
+yuvraj180/bookstore-frontend:1.0.0    160b6172df30       76.1MB         21.9MB        
+yuvraj180/bookstore-frontend:latest   160b6172df30       76.1MB         21.9MB        
