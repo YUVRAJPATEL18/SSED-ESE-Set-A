@@ -1,0 +1,26 @@
+[
+  {
+    "job": "bookstore-backend",
+    "instance": "backend.bookstore.svc.cluster.local:3000",
+    "health": "up",
+    "lastError": ""
+  },
+  {
+    "job": "kube-state-metrics",
+    "instance": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+    "health": "up",
+    "lastError": ""
+  },
+  {
+    "job": "kubernetes-cadvisor",
+    "instance": "minikube",
+    "health": "up",
+    "lastError": ""
+  },
+  {
+    "job": "prometheus",
+    "instance": "localhost:9090",
+    "health": "up",
+    "lastError": ""
+  }
+]

@@ -1,0 +1,235 @@
+=== INITIAL RULE STATUS ===
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "bookstore-alerts",
+                "file": "Bookstore",
+                "rules": [
+                    {
+                        "state": "inactive",
+                        "name": "Bookstore High HTTP 5xx Error Rate",
+                        "query": "((sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100 | sum(rate(http_requests_total[5m]))",
+                        "duration": 120,
+                        "annotations": {
+                            "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                            "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                        },
+                        "labels": {
+                            "service": "bookstore-backend",
+                            "severity": "critical"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "0001-01-01T00:00:00Z",
+                        "evaluationTime": 0
+                    }
+                ],
+                "totals": {
+                    "inactive": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "0001-01-01T00:00:00Z",
+                "evaluationTime": 0
+            }
+        ],
+        "totals": {
+            "inactive": 1
+        }
+    }
+}
+=== AFTER 2.5 MIN 5xx TRAFFIC ===
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "bookstore-alerts",
+                "file": "Bookstore",
+                "rules": [
+                    {
+                        "state": "pending",
+                        "name": "Bookstore High HTTP 5xx Error Rate",
+                        "query": "((sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100 | sum(rate(http_requests_total[5m]))",
+                        "duration": 120,
+                        "annotations": {
+                            "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                            "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Bookstore High HTTP 5xx Error Rate",
+                                    "grafana_folder": "Bookstore",
+                                    "service": "bookstore-backend",
+                                    "severity": "critical"
+                                },
+                                "annotations": {
+                                    "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                                    "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                                },
+                                "state": "Pending",
+                                "activeAt": "2026-12-18T04:52:30Z",
+                                "value": "1e+00"
+                            }
+                        ],
+                        "totals": {
+                            "pending": 1
+                        },
+                        "totalsFiltered": {
+                            "pending": 1
+                        },
+                        "labels": {
+                            "service": "bookstore-backend",
+                            "severity": "critical"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T04:54:00Z",
+                        "evaluationTime": 0.505796502
+                    }
+                ],
+                "totals": {
+                    "pending": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T04:54:00Z",
+                "evaluationTime": 0.505796502
+            }
+        ],
+        "totals": {
+            "pending": 1
+        }
+    }
+}
+=== FIRING CHECK ===
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "bookstore-alerts",
+                "file": "Bookstore",
+                "rules": [
+                    {
+                        "state": "firing",
+                        "name": "Bookstore High HTTP 5xx Error Rate",
+                        "query": "((sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100 | sum(rate(http_requests_total[5m]))",
+                        "duration": 120,
+                        "annotations": {
+                            "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                            "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                        },
+                        "activeAt": "2026-12-18T04:54:30Z",
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Bookstore High HTTP 5xx Error Rate",
+                                    "grafana_folder": "Bookstore",
+                                    "service": "bookstore-backend",
+                                    "severity": "critical"
+                                },
+                                "annotations": {
+                                    "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                                    "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                                },
+                                "state": "Alerting",
+                                "activeAt": "2026-12-18T04:54:30Z",
+                                "value": "1e+00"
+                            }
+                        ],
+                        "totals": {
+                            "alerting": 1
+                        },
+                        "totalsFiltered": {
+                            "alerting": 1
+                        },
+                        "labels": {
+                            "service": "bookstore-backend",
+                            "severity": "critical"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T04:55:00Z",
+                        "evaluationTime": 0.213086502
+                    }
+                ],
+                "totals": {
+                    "firing": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T04:55:00Z",
+                "evaluationTime": 0.213086502
+            }
+        ],
+        "totals": {
+            "firing": 1
+        }
+    }
+}
+=== FIRING CHECK ===
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "bookstore-alerts",
+                "file": "Bookstore",
+                "rules": [
+                    {
+                        "state": "firing",
+                        "name": "Bookstore High HTTP 5xx Error Rate",
+                        "query": "((sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100 | sum(rate(http_requests_total[5m]))",
+                        "duration": 120,
+                        "annotations": {
+                            "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                            "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                        },
+                        "activeAt": "2026-12-18T04:54:30Z",
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Bookstore High HTTP 5xx Error Rate",
+                                    "grafana_folder": "Bookstore",
+                                    "service": "bookstore-backend",
+                                    "severity": "critical"
+                                },
+                                "annotations": {
+                                    "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                                    "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                                },
+                                "state": "Alerting",
+                                "activeAt": "2026-12-18T04:54:30Z",
+                                "value": "1e+00"
+                            }
+                        ],
+                        "totals": {
+                            "alerting": 1
+                        },
+                        "totalsFiltered": {
+                            "alerting": 1
+                        },
+                        "labels": {
+                            "service": "bookstore-backend",
+                            "severity": "critical"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T04:55:30Z",
+                        "evaluationTime": 0.022711252
+                    }
+                ],
+                "totals": {
+                    "firing": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T04:55:30Z",
+                "evaluationTime": 0.022711252
+            }
+        ],
+        "totals": {
+            "firing": 1
+        }
+    }
+}

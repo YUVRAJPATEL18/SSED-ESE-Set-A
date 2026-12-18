@@ -1,0 +1,272 @@
+{
+    "results": {
+        "P1": {
+            "status": 200,
+            "frames": [
+                {
+                    "schema": {
+                        "refId": "P1",
+                        "meta": {
+                            "type": "numeric-multi",
+                            "typeVersion": [
+                                0,
+                                1
+                            ],
+                            "custom": {
+                                "resultType": "vector"
+                            },
+                            "executedQueryString": "Expr: sum(rate(http_requests_total[5m]))\nStep: 15s"
+                        },
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "type": "time",
+                                "typeInfo": {
+                                    "frame": "time.Time"
+                                },
+                                "config": {
+                                    "interval": 15000
+                                }
+                            },
+                            {
+                                "name": "Value",
+                                "type": "number",
+                                "typeInfo": {
+                                    "frame": "float64"
+                                },
+                                "labels": {},
+                                "config": {
+                                    "displayNameFromDS": "sum(rate(http_requests_total[5m]))"
+                                }
+                            }
+                        ]
+                    },
+                    "data": {
+                        "values": [
+                            [
+                                1797569451963
+                            ],
+                            [
+                                0.2980771089557711
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        "P2": {
+            "status": 200,
+            "frames": [
+                {
+                    "schema": {
+                        "refId": "P2",
+                        "meta": {
+                            "type": "numeric-multi",
+                            "typeVersion": [
+                                0,
+                                1
+                            ],
+                            "custom": {
+                                "resultType": "vector"
+                            },
+                            "executedQueryString": "Expr: sum by (status_code) (http_requests_total)\nStep: 15s"
+                        },
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "type": "time",
+                                "typeInfo": {
+                                    "frame": "time.Time"
+                                },
+                                "config": {
+                                    "interval": 15000
+                                }
+                            },
+                            {
+                                "name": "Value",
+                                "type": "number",
+                                "typeInfo": {
+                                    "frame": "float64"
+                                },
+                                "labels": {
+                                    "status_code": "200"
+                                },
+                                "config": {
+                                    "displayNameFromDS": "{status_code=\"200\"}"
+                                }
+                            }
+                        ]
+                    },
+                    "data": {
+                        "values": [
+                            [
+                                1797569451963
+                            ],
+                            [
+                                100
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "schema": {
+                        "refId": "P2",
+                        "meta": {
+                            "type": "numeric-multi",
+                            "typeVersion": [
+                                0,
+                                1
+                            ],
+                            "custom": {
+                                "resultType": "vector"
+                            }
+                        },
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "type": "time",
+                                "typeInfo": {
+                                    "frame": "time.Time"
+                                },
+                                "config": {
+                                    "interval": 15000
+                                }
+                            },
+                            {
+                                "name": "Value",
+                                "type": "number",
+                                "typeInfo": {
+                                    "frame": "float64"
+                                },
+                                "labels": {
+                                    "status_code": "201"
+                                },
+                                "config": {
+                                    "displayNameFromDS": "{status_code=\"201\"}"
+                                }
+                            }
+                        ]
+                    },
+                    "data": {
+                        "values": [
+                            [
+                                1797569451963
+                            ],
+                            [
+                                21
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        "P3": {
+            "status": 200,
+            "frames": [
+                {
+                    "schema": {
+                        "refId": "P3",
+                        "meta": {
+                            "type": "numeric-multi",
+                            "typeVersion": [
+                                0,
+                                1
+                            ],
+                            "custom": {
+                                "resultType": "vector"
+                            },
+                            "executedQueryString": "Expr: sum(rate(container_cpu_usage_seconds_total{namespace=\"bookstore\", container=\"backend\"}[5m]))\nStep: 15s"
+                        },
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "type": "time",
+                                "typeInfo": {
+                                    "frame": "time.Time"
+                                },
+                                "config": {
+                                    "interval": 15000
+                                }
+                            },
+                            {
+                                "name": "Value",
+                                "type": "number",
+                                "typeInfo": {
+                                    "frame": "float64"
+                                },
+                                "labels": {},
+                                "config": {
+                                    "displayNameFromDS": "sum(rate(container_cpu_usage_seconds_total{namespace=\"bookstore\", container=\"backend\"}[5m]))"
+                                }
+                            }
+                        ]
+                    },
+                    "data": {
+                        "values": [
+                            [
+                                1797569451963
+                            ],
+                            [
+                                0.003468812499999999
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        "P4": {
+            "status": 200,
+            "frames": [
+                {
+                    "schema": {
+                        "refId": "P4",
+                        "meta": {
+                            "type": "numeric-multi",
+                            "typeVersion": [
+                                0,
+                                1
+                            ],
+                            "custom": {
+                                "resultType": "vector"
+                            },
+                            "executedQueryString": "Expr: sum(kube_pod_status_ready{namespace=\"bookstore\", pod=~\"backend-.*\", condition=\"true\"})\nStep: 15s"
+                        },
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "type": "time",
+                                "typeInfo": {
+                                    "frame": "time.Time"
+                                },
+                                "config": {
+                                    "interval": 15000
+                                }
+                            },
+                            {
+                                "name": "Value",
+                                "type": "number",
+                                "typeInfo": {
+                                    "frame": "float64"
+                                },
+                                "labels": {},
+                                "config": {
+                                    "displayNameFromDS": "sum(kube_pod_status_ready{namespace=\"bookstore\", pod=~\"backend-.*\", condition=\"true\"})"
+                                }
+                            }
+                        ]
+                    },
+                    "data": {
+                        "values": [
+                            [
+                                1797569451963
+                            ],
+                            [
+                                1
+                            ]
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

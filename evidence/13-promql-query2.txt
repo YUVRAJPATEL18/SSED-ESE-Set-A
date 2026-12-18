@@ -1,0 +1,26 @@
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "status_code": "200"
+                },
+                "value": [
+                    1797569434.802,
+                    "84"
+                ]
+            },
+            {
+                "metric": {
+                    "status_code": "201"
+                },
+                "value": [
+                    1797569434.802,
+                    "21"
+                ]
+            }
+        ]
+    }
+}

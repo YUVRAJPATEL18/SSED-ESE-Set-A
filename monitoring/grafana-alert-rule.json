@@ -1,0 +1,77 @@
+{
+  "title": "Bookstore High HTTP 5xx Error Rate",
+  "ruleGroup": "bookstore-alerts",
+  "folderUID": "bookstore",
+  "orgID": 1,
+  "condition": "E",
+  "for": "2m",
+  "noDataState": "OK",
+  "execErrState": "Alerting",
+  "annotations": {
+    "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes",
+    "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s)."
+  },
+  "labels": {
+    "severity": "critical",
+    "service": "bookstore-backend"
+  },
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "prometheus",
+      "model": {
+        "expr": "((sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100",
+        "instant": true,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "prometheus",
+      "model": {
+        "expr": "sum(rate(http_requests_total[5m]))",
+        "instant": true,
+        "refId": "B"
+      }
+    },
+    {
+      "refId": "C",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "__expr__",
+      "model": {
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "refId": "C"
+      }
+    },
+    {
+      "refId": "D",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "__expr__",
+      "model": {
+        "type": "reduce",
+        "expression": "B",
+        "reducer": "last",
+        "refId": "D"
+      }
+    },
+    {
+      "refId": "E",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "__expr__",
+      "model": {
+        "type": "math",
+        "expression": "$C > 5 && $D > 0.01",
+        "refId": "E"
+      }
+    }
+  ]
+}
