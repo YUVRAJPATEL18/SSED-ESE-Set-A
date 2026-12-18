@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 04:47:23 GMT
+Content-Type: text/html
+Content-Length: 168
+Last-Modified: Fri, 18 Dec 2026 04:23:36 GMT
+Connection: keep-alive
+ETag: "6b24b548-a8"
+Accept-Ranges: bytes
+
+<script type="module" crossorigin src="/assets/index-DJ0XGU3U.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index-B8Obe3SH.css">
+<div id="root"></div>

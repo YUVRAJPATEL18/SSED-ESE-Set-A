@@ -1,0 +1,4 @@
+NAME                        READY   STATUS    RESTARTS      AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+backend-696885f975-96thw    1/1     Running   2 (28s ago)   35s   10.244.0.7   minikube   <none>           <none>
+frontend-79dbfdb96-26c9w    1/1     Running   0             35s   10.244.0.6   minikube   <none>           <none>
+postgres-6cb499b975-n6gck   1/1     Running   0             34s   10.244.0.8   minikube   <none>           <none>
