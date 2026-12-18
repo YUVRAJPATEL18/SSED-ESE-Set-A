@@ -1,0 +1,63 @@
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "bookstore-alerts",
+                "file": "Bookstore",
+                "rules": [
+                    {
+                        "state": "inactive",
+                        "name": "Bookstore High HTTP 5xx Error Rate",
+                        "query": "((sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100 | sum(rate(http_requests_total[5m]))",
+                        "duration": 120,
+                        "annotations": {
+                            "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                            "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Bookstore High HTTP 5xx Error Rate",
+                                    "grafana_folder": "Bookstore",
+                                    "service": "bookstore-backend",
+                                    "severity": "critical"
+                                },
+                                "annotations": {
+                                    "description": "5xx error percentage is above 5% with minimum traffic guard (> 0.01 req/s).",
+                                    "summary": "Online Bookstore HTTP 5xx error rate exceeded 5% for 2 consecutive minutes"
+                                },
+                                "state": "Normal",
+                                "activeAt": "2026-12-18T04:58:30Z",
+                                "value": ""
+                            }
+                        ],
+                        "totals": {
+                            "normal": 1
+                        },
+                        "totalsFiltered": {
+                            "normal": 1
+                        },
+                        "labels": {
+                            "service": "bookstore-backend",
+                            "severity": "critical"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T05:07:00Z",
+                        "evaluationTime": 0.075494377
+                    }
+                ],
+                "totals": {
+                    "inactive": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T05:07:00Z",
+                "evaluationTime": 0.075494377
+            }
+        ],
+        "totals": {
+            "inactive": 1
+        }
+    }
+}
