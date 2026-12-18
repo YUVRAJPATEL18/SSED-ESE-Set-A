@@ -23,7 +23,7 @@ Full-stack **Online Bookstore** application containerized with Docker, deployed 
 - [Viva Questions and Answers](documentation/VIVA_QUESTIONS.md) — 45 short Q&As covering Docker, Kubernetes, PostgreSQL PVC, Prometheus, PromQL, Grafana, dashboard panels, alerting and architecture.
 - [Verification Checklist](documentation/VERIFICATION_CHECKLIST.md) — Q1 and Q2 requirements with marks and evidence mapping.
 - [Architecture diagram](documentation/diagrams/architecture.png) and [application request flow](documentation/diagrams/request-flow.png).
-- [Screenshots](documentation/screenshots/) — 25 genuine screenshots: GitHub, Docker Hub, terminal/Kubernetes verification, application/API, Prometheus targets and queries, Grafana datasource/dashboard/alert list.
+- [Screenshots](documentation/screenshots/) — 24 genuine screenshots: GitHub, Docker Hub, terminal/Kubernetes verification, application/API, Prometheus targets and queries, Grafana datasource/dashboard/alert list.
 
 ## Architecture
 

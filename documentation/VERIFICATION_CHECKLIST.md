@@ -37,7 +37,7 @@
 - [x] `documentation/PROJECT_DOCUMENTATION.md` — Markdown version of the report with linked screenshots.
 - [x] `documentation/VIVA_QUESTIONS.md` — 45 short viva questions and answers.
 - [x] `documentation/VERIFICATION_CHECKLIST.md` — this checklist.
-- [x] `documentation/screenshots/` — 25 genuine screenshots (Docker Hub, GitHub, terminal/RBAC resource checks, application/API, Prometheus queries, Grafana datasource/dashboard/alert list).
+- [x] `documentation/screenshots/` — 24 genuine screenshots (Docker Hub, GitHub, terminal/RBAC resource checks, application/API, Prometheus queries, Grafana datasource/dashboard/alert list).
 - [x] `documentation/diagrams/` — architecture diagram and application request-flow diagram.
 - [x] `evidence/` — 18 verification evidence files (01–18), including alert recovery.
 - [x] `README.md` updated with links to documentation, evidence, Docker Hub, repository and Pull Request.
